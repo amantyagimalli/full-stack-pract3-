@@ -1,0 +1,58 @@
+import React from "react";
+
+// Base class
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  displayInfo() {
+    return Name: ${this.name}, Age: ${this.age};
+  }
+}
+
+// Student subclass
+class Student extends Person {
+  constructor(name, age, course) {
+    super(name, age);
+    this.course = course;
+  }
+
+  // Override to add course
+  displayInfo() {
+    return ${super.displayInfo()}, Course: ${this.course};
+  }
+}
+
+// Teacher subclass
+class Teacher extends Person {
+  constructor(name, age, subject) {
+    super(name, age);
+    this.subject = subject;
+  }
+
+  // Override to add subject
+  displayInfo() {
+    return ${super.displayInfo()}, Subject: ${this.subject};
+  }
+}
+
+// React component to show output
+const App = () => {
+  const student = new Student("Sanskriti", 20, "Computer Science");
+  const teacher = new Teacher("Mr.Ojas", 27, "Mathematics");
+
+  return (
+    <div style={{ fontFamily: "Arial, sans-serif", padding: "1rem" }}>
+      <h1>Person Class Hierarchy with Student and Teacher Subclasses</h1>
+      <h2>Student Info:</h2>
+      <p>{student.displayInfo()}</p>
+
+      <h2>Teacher Info:</h2>
+      <p>{teacher.displayInfo()}</p>
+    </div>
+  );
+};
+
+export default App;
